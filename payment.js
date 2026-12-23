@@ -34,7 +34,7 @@
     clearInterval(ticker);
     const id = randomOrder();
     const uri = 'upi://pay?pa=' + upiId + '&pn=Datespot&tr=' + id
-      + '&tn=Datespot%20' + id + '&am=1.00&cu=INR';
+      + '&tn=Datespot%20' + id + '&am=999.00&cu=INR';
     const code = qrcode(0, 'M');
     code.addData(uri, 'Byte');
     code.make();
