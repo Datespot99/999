@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Pay ₹999 with UPI | Datespot</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="payment.css">
+  <script defer src="qrcode.js"></script>
+  <script defer src="payment.js"></script>
+  <script defer src="ocr/tesseract.min.js"></script>
+  <script defer src="receipt.js"></script>
+</head>
+<body>
+  <main aria-labelledby="title">
+    <aside class="note instruction">
+      <svg viewBox="0 0 32 48" width="32" height="48" aria-hidden="true">
+        <rect x="5.5" y="2" width="21" height="44" rx="3.4" stroke="#20232a" stroke-width="2.2" fill="#fff"/>
+        <path stroke="#20232a" stroke-linecap="round" stroke-width="1.8" d="M14 5.4h4"/>
+        <circle cx="16" cy="42" r="1.35" fill="#25282b"/>
+        <g fill="none" stroke="#3979af" stroke-width="1.25">
+          <path d="M9.5 17.5h5v5h-5zM17.5 17.5h5v5h-5zM9.5 25.5h5v5h-5z"/>
+          <path d="M12 19v2m8-2v2m-8 6v2m5-4.6v3.1h3v3.6m-.2-6h2.6v2.5m0 1.5v2.1m-5.4-2v2"/>
+        </g>
+      </svg>
+      <p>Tap the QR code to <strong>pay by UPI</strong> or scan it with another phone.</p>
+    </aside>
+    <h1 id="title">Scan to Pay</h1>
+    <div class="qr-space">
+      <a class="qr-link" id="qr-link" hidden aria-label="Open your UPI app to pay ₹999 to Datespot">
+        <img id="qr" alt="Datespot UPI QR code for ₹999" width="245" height="245">
+      </a>
+      <div id="expired" hidden role="status">
+        <b>Session ended</b>
+        <p>Already paid? Upload your screenshot below.</p>
+        <button id="restart" type="button">Get a new QR code</button>
+      </div>
+      <noscript>Enable JavaScript to generate your payment QR code.</noscript>
+    </div>
+    <dl>
+      <dt>Order ID:</dt><dd id="order"></dd>
+      <dt>Amount:</dt><dd>₹ 999.00</dd>
+    </dl>
+    <div id="timer" role="timer" aria-label="Time remaining in this session"></div>
+    <section class="proof" aria-label="Payment screenshot">
+      <div class="note telegram">
+        <img src="telegram.svg" width="44" height="44" alt="Telegram">
+        <p id="prompt">After paying, upload a screenshot to join the <strong>Datespot group</strong>.</p>
+      </div>
+      <div class="actions">
+        <input type="file" id="receipt" accept="image/png,image/jpeg,image/webp" hidden>
+        <button type="button" id="upload" aria-describedby="help">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          <span id="caption">Upload payment screenshot</span>
+        </button>
+        <a id="join" hidden rel="noreferrer">Open Datespot on Telegram</a>
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <p id="help">Payments are managed by accountant Adarsh.</p>
+      </div>
+    </section>
+    <footer>
+      <a id="pay" hidden>Pay with any UPI app</a>
+      <div class="logos">
+        <img src="gpay.svg" alt="Google Pay">
+        <img src="paytm.svg" alt="Paytm">
+        <span><img src="phonepe.svg" alt="">PhonePe</span>
+        <img src="upi.svg" alt="UPI">
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
