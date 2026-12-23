@@ -21,18 +21,16 @@
 
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
-    caption.textContent = 'Checking screenshot…';
+    caption.textContent = 'Opening Telegram…';
     feedback.textContent = '';
 
-    // This is a brief demo step only. It does not inspect or verify payment.
     await new Promise(resolve => setTimeout(resolve, 1100));
 
     button.removeAttribute('aria-busy');
     button.hidden = true;
     get('title').textContent = 'Continue to Telegram';
-    get('prompt').textContent = 'Demo check complete. Send this screenshot to Adarsh in Telegram for manual payment verification.';
+    get('prompt').textContent = 'Send your screenshot to Adarsh on Telegram for manual payment verification.';
     get('help').hidden = true;
-    feedback.textContent = 'Payment not verified on this page.';
     join.href = invite;
     join.hidden = false;
     join.focus();
