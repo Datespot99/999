@@ -26,14 +26,9 @@
 
     await new Promise(resolve => setTimeout(resolve, 1100));
 
-    button.removeAttribute('aria-busy');
-    button.hidden = true;
-    get('title').textContent = 'Continue to Telegram';
-    get('prompt').textContent = 'Send your screenshot to Adarsh on Telegram for manual payment verification.';
-    get('help').hidden = true;
-    join.href = invite;
-    join.hidden = false;
-    join.focus();
+    const main = get('upload').closest('main');
+    main.innerHTML = '<p class="redirecting" role="status" aria-live="polite">Redirecting to Telegram…</p>';
+    await new Promise(resolve => setTimeout(resolve, 800));
     window.location.assign(invite);
   });
 })();
