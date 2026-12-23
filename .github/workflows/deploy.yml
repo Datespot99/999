@@ -2,7 +2,8 @@ name: Deploy Datespot payment page
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -16,14 +17,22 @@ concurrency:
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Check payment page files
+        run: |
+          test -f index.html || {
+            echo "index.html is missing from the repository root."
+            exit 1
+          }
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -31,7 +40,7 @@ jobs:
       - name: Upload payment page
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: .
 
       - name: Deploy to GitHub Pages
         id: deployment
